@@ -198,6 +198,7 @@ fn hyphens_are_canonical(text: Str) -> Bool
 // ```
 pub fn v4() -> ?Uuid [fs, rand]
     match os_bits()
+        // cov: skip — the operating-system generator is present wherever the suite runs, so the refusal arm is not reachable here
         None    => None
         Some(u) => Some(stamp_v4(u))
 
@@ -250,6 +251,7 @@ pub fn v4_from(var r: Rng) -> Uuid
 // ```
 pub fn v7() -> ?Uuid [fs, rand, time]
     match os_bits()
+        // cov: skip — the operating-system generator is present wherever the suite runs, so the refusal arm is not reachable here
         None    => None
         Some(u) => Some(stamp_v7(now_ms(), u))
 
@@ -284,6 +286,7 @@ pub fn v7_from(unix_ms: Int, var r: Rng) -> Uuid
 // `Uuid` holds.  One read of the device per identifier.
 fn os_bits() -> ?Uuid [fs, rand]
     match rng.os_bytes(byte_len())
+        // cov: skip — the operating-system generator is present wherever the suite runs, so the refusal arm is not reachable here
         None    => None
         Some(b) => from_bytes(b)
 

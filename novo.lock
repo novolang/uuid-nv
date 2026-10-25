@@ -4,5 +4,5 @@
 source = "registry"
 url = "https://registry.novo-lang.org"
 req = "^0.1.0"
-version = "0.1.7"
-hash = "eca1cde0001962e4d86f654367d17b7e40337158e1eb2d9d3b24504ec732ddee"
+version = "0.1.8"
+hash = "25fc778ffab2b44bda9a8f95d566e82d7d8afdbe77076c52742f4f3f54e7019c"

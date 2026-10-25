@@ -110,7 +110,7 @@ fn test_a_generated_v4_carries_the_fields_a_v4_promises() [io]
     var r = rng.seeded(7)
     for i in 0..64
         test.case("draw ${i}")
-        let u = uuid.v4_from(r)
+        let u = uuid.v4_from(var r)
         test.assert_eq(u.version(), 4)
         test.assert_eq(u.variant(), 2)
 
@@ -120,14 +120,14 @@ fn test_a_generated_v4_is_fixed_by_its_seed() [io]
     // fixture reproducible.  It also pins the stamping to one number
     // rather than to whatever the generator happened to say.
     var r = rng.seeded(7)
-    test.assert_eq(uuid.v4_from(r).to_str(), "b358faf7-4ef9-465a-875c-3d964f482cd2")
+    test.assert_eq(uuid.v4_from(var r).to_str(), "b358faf7-4ef9-465a-875c-3d964f482cd2")
 
 @test
 fn test_a_generated_v7_carries_the_timestamp_it_was_given() [io]
     var r = rng.seeded(7)
     for i in 0..64
         test.case("draw ${i}")
-        let u = uuid.v7_from(rfc_v7_ms() + i, r)
+        let u = uuid.v7_from(rfc_v7_ms() + i, var r)
         test.assert_eq(u.version(), 7)
         test.assert_eq(u.variant(), 2)
         test.assert_eq(u.unix_ms(), rfc_v7_ms() + i)
@@ -137,10 +137,10 @@ fn test_v7_values_sort_in_the_order_they_were_minted() [io]
     // The text form of a later identifier is greater than the text form
     // of an earlier one, so an index on the column stays dense.
     var r = rng.seeded(11)
-    var previous = uuid.v7_from(rfc_v7_ms(), r).to_str()
+    var previous = uuid.v7_from(rfc_v7_ms(), var r).to_str()
     for step in 1..64
         test.case("step ${step}")
-        let next = uuid.v7_from(rfc_v7_ms() + step, r).to_str()
+        let next = uuid.v7_from(rfc_v7_ms() + step, var r).to_str()
         test.assert_true(next > previous, "${next} did not sort after ${previous}")
         previous = next
 
@@ -151,7 +151,7 @@ fn test_a_v7_keeps_the_timestamp_at_the_top_of_the_48_bit_range() [io]
     // it.  The bound is the year 10889, and the masking is what keeps
     // the two fields apart until then.
     var r = rng.seeded(3)
-    let u = uuid.v7_from(281474976710655, r)
+    let u = uuid.v7_from(281474976710655, var r)
     test.assert_eq(u.unix_ms(), 281474976710655)
     test.assert_eq(u.version(), 7)
 
@@ -160,8 +160,8 @@ fn test_two_v7s_in_one_millisecond_differ() [io]
     // Ordering is by the millisecond and no finer, but two identifiers
     // minted in the same one must still be two identifiers.
     var r = rng.seeded(5)
-    let a = uuid.v7_from(rfc_v7_ms(), r)
-    let b = uuid.v7_from(rfc_v7_ms(), r)
+    let a = uuid.v7_from(rfc_v7_ms(), var r)
+    let b = uuid.v7_from(rfc_v7_ms(), var r)
     test.assert_eq(a == b, false)
     test.assert_eq(a.unix_ms(), b.unix_ms())
 
