@@ -253,7 +253,9 @@ pub fn v7() -> ?Uuid [fs, rand, time]
     match os_bits()
         // cov: skip — the operating-system generator is present wherever the suite runs, so the refusal arm is not reachable here
         None    => None
-        Some(u) => Some(stamp_v7(now_ms(), u))
+        // The wall clock rather than the monotonic one, because a version 7
+        // timestamp is meant to be comparable between machines.
+        Some(u) => Some(stamp_v7(time.now_ms(), u))
 
 // Mint a version 7 UUID at a timestamp and from a generator the caller
 // supplies.
@@ -289,14 +291,6 @@ fn os_bits() -> ?Uuid [fs, rand]
         // cov: skip — the operating-system generator is present wherever the suite runs, so the refusal arm is not reachable here
         None    => None
         Some(b) => from_bytes(b)
-
-// The wall clock in Unix milliseconds, which is the field a version 7
-// value sorts by.  It is the wall clock rather than the monotonic one
-// because a version 7 timestamp is meant to be comparable between
-// machines.  A reading measured from this process's start is not.
-fn now_ms() -> Int [time]
-    let z = Zoned.now(Tz.utc())
-    z.unix_secs() * 1000 + z.nanos() / 1000000
 
 // ── The bit layout, in one place ─────────────────────────────────────
 
